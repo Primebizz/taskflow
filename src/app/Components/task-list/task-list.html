@@ -1,0 +1,89 @@
+<div class="taskflow-wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-left">
+      <h1 class="app-title">TaskFlow</h1>
+      <p class="app-subtitle">Stay on top of everything that matters</p>
+    </div>
+    <div class="header-stats">
+      <div class="stat">
+        <span class="stat-num">{{ getTodayTasks().length }}</span>
+        <span class="stat-label">Today</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">{{ getUpcomingTasks().length }}</span>
+        <span class="stat-label">Upcoming</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">{{ getDoneTasks().length }}</span>
+        <span class="stat-label">Done</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Add -->
+  <app-task-input (taskAdded)="onTaskAdded($event[0])"></app-task-input>
+
+  <!-- View Tabs -->
+  <div class="tabs">
+    <button
+      class="tab"
+      [class.active]="activeView === 'today'"
+      (click)="activeView = 'today'"
+    >
+      Today
+      <span class="tab-count">{{ getTodayTasks().length }}</span>
+    </button>
+    <button
+      class="tab"
+      [class.active]="activeView === 'upcoming'"
+      (click)="activeView = 'upcoming'"
+    >
+      Upcoming
+      <span class="tab-count">{{ getUpcomingTasks().length }}</span>
+    </button>
+    <button
+      class="tab"
+      [class.active]="activeView === 'done'"
+      (click)="activeView = 'done'"
+    >
+      Done
+      <span class="tab-count">{{ getDoneTasks().length }}</span>
+    </button>
+  </div>
+
+  <!-- Task Grid -->
+  <div class="task-grid" *ngIf="!isLoading">
+    <ng-container *ngIf="getActiveTasks().length > 0; else emptyState">
+      <app-task-card
+        *ngFor="let task of getActiveTasks()"
+        [task]="task"
+        (taskDeleted)="onTaskDeleted($event)"
+        (taskDone)="onTaskDone($event)"
+      ></app-task-card>
+    </ng-container>
+
+    <ng-template #emptyState>
+      <div class="empty-state">
+        <div class="empty-icon">
+          {{ activeView === 'done' ? '🎉' : '✅' }}
+        </div>
+        <p class="empty-title">
+          {{ activeView === 'done' ? 'Nothing completed yet' : 'No tasks here' }}
+        </p>
+        <p class="empty-sub">
+          {{ activeView === 'today' ? 'Add a task above to get started' : 
+             activeView === 'upcoming' ? 'Tasks with future deadlines will appear here' :
+             'Complete a task and it will show up here' }}
+        </p>
+      </div>
+    </ng-template>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading" *ngIf="isLoading">
+    <p>Loading your tasks...</p>
+  </div>
+
+</div>

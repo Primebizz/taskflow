@@ -1,0 +1,40 @@
+<div class="task-card" [class.done]="task.status === 'done'" [class.overdue]="isOverdue()">
+  
+  <div class="card-top">
+    <span class="priority-badge" [class]="task.priority">
+      {{ getPriorityLabel() }}
+    </span>
+    <span class="status-badge" [class]="task.status">
+      {{ task.status }}
+    </span>
+  </div>
+
+  <div class="card-body">
+    <h3 class="task-title" [class.strikethrough]="task.status === 'done'">
+      {{ task.title }}
+    </h3>
+    <p class="task-desc" *ngIf="task.description">
+      {{ task.description }}
+    </p>
+  </div>
+
+  <div class="card-footer">
+    <div class="deadline" [class.overdue-text]="isOverdue()">
+      🕐 {{ formatDeadline(task.deadline) }}
+    </div>
+
+    <div class="card-actions">
+      <button
+        *ngIf="task.status !== 'done'"
+        (click)="markDone()"
+        class="btn-done"
+      >
+        ✓ Done
+      </button>
+      <button (click)="deleteTask()" class="btn-delete">
+        🗑
+      </button>
+    </div>
+  </div>
+
+</div>

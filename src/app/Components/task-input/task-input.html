@@ -1,0 +1,46 @@
+<div class="task-input-wrapper">
+  <div class="quick-add">
+    <input
+      type="text"
+      [(ngModel)]="title"
+      (keydown)="onEnter($event)"
+      placeholder="Add a task... then hit Enter"
+      class="quick-input"
+    />
+    <button (click)="showExtras = !showExtras" class="btn-options">
+      {{ showExtras ? '−' : '+' }} Options
+    </button>
+    <button (click)="addTask()" class="btn-add">Add Task</button>
+  </div>
+
+  <div class="extras" *ngIf="showExtras">
+    <textarea
+      [(ngModel)]="description"
+      placeholder="Add a description (optional)"
+      class="desc-input"
+      rows="2"
+    ></textarea>
+
+    <div class="extras-row">
+      <div class="field-group">
+        <label>Priority</label>
+        <select [(ngModel)]="priority" class="select-input">
+          <option value="high">🔴 High</option>
+          <option value="medium">🟡 Medium</option>
+          <option value="low">🟢 Low</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label>Deadline</label>
+        <input
+          type="datetime-local"
+          [(ngModel)]="deadline"
+          class="date-input"
+        />
+      </div>
+    </div>
+  </div>
+</div>
+
+<router-outlet/>
